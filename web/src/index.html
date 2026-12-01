@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>ESP DMX Controller · Editor</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="{{STYLE_URL}}">
+  <script id="core-script" src="{{CORE_URL}}" integrity="{{CORE_INTEGRITY}}" data-ui-src="{{UI_URL}}" data-ui-integrity="{{UI_INTEGRITY}}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 5v22M16 5v22M25 5v22"/><path class="brand-knobs" d="M3 12h8M12 22h8M21 9h8"/></svg><div><span class="brand-name">ESP <span>DMX</span> Controller</span><span class="brand-caption" id="edition-label"></span></div></div>
+      <div class="header-actions"><span class="connection" role="status" aria-labelledby="connection-label"><span class="connection-dot" aria-hidden="true"></span><span id="connection-label">Not connected</span></span><button class="blackout-button" id="blackout" disabled aria-describedby="blackout-summary-label">Blackout</button></div>
+    </header>
+    <p id="loading-message" class="loading-message" role="status">Loading the interface… If this message remains, reload; if it persists, clear the browser cache.</p>
+    <noscript><p class="loading-message">JavaScript is needed for local navigation. DMX controls remain disabled.</p></noscript>
+    <nav class="section-nav" aria-label="Main sections">
+      <a href="#editor" data-section="editor" aria-current="page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4v16M12 4v16M19 4v16M2 9h6M9 16h6M16 7h6"/></svg><span>Editor</span></a>
+      <a href="#presets" data-section="presets"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Presets</span></a>
+      <a href="#settings" data-section="settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>Settings</span></a>
+      <a href="#status" data-section="status"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Status</span></a>
+    </nav>
+    <p id="factory-wifi-warning" class="factory-warning" role="status" hidden><strong>Factory Wi-Fi password in use.</strong> Anyone nearby who derives it can control this device. Change it in Settings before use in an untrusted environment.</p>
+    <main id="workspace">
+      <section class="view" id="view-editor" aria-labelledby="heading-editor">
+        <div class="view-heading"><div><p class="eyebrow">WORKSPACE</p><h1 id="heading-editor" tabindex="-1">Editor</h1></div><span class="quiet-badge">512 channels</span></div>
+        <div class="panel editor-panel">
+          <div class="bank-toolbar"><div class="bank-title"><span class="eyebrow">CHANNEL BANK</span><h2 id="bank-heading">Channels 001–004</h2></div><div class="bank-buttons"><button id="bank-previous" class="icon-button" aria-label="Previous channel bank" disabled>←</button><button id="bank-next" class="icon-button" aria-label="Next channel bank">→</button></div><form id="jump-form" class="jump-form"><label for="channel-jump">Go to CH</label><input id="channel-jump" type="number" inputmode="numeric" min="1" max="512" step="1" value="1" required aria-describedby="jump-error"><button type="submit" class="subtle-button">Go</button></form></div>
+          <p id="jump-error" class="form-error" aria-live="polite"></p>
+          <div id="fader-grid" class="fader-grid" role="group" aria-label="Controller channel faders" aria-describedby="fader-note"></div>
+          <div class="panel-foot"><p id="fader-note">Values unavailable until synchronization · Channel controls disabled.</p></div>
+        </div>
+        <div class="blackout-summary" id="blackout-summary"><span class="outline-dot" aria-hidden="true"></span><p id="blackout-summary-label" role="status" aria-atomic="true">Blackout state unavailable</p><span id="blackout-summary-detail">Awaiting live data</span></div>
+      </section>
+      <section class="view" id="view-presets" aria-labelledby="heading-presets" hidden>
+        <div class="view-heading"><div><p class="eyebrow">STORED LOOKS</p><h1 id="heading-presets" tabindex="-1">Presets</h1></div><span class="quiet-badge">8 slots</span></div>
+        <p class="section-description">Select a slot. Load replaces working values; Save captures Controller values.</p>
+        <div class="preset-grid" aria-label="Local preset selection">
+          <button class="preset-slot" data-preset="P1" aria-pressed="true"><span class="slot-number">01</span><strong>P1</strong><span class="slot-state">Unknown</span></button>
+          <button class="preset-slot" data-preset="P2" aria-pressed="false"><span class="slot-number">02</span><strong>P2</strong><span class="slot-state">Unknown</span></button>
+          <button class="preset-slot" data-preset="P3" aria-pressed="false"><span class="slot-number">03</span><strong>P3</strong><span class="slot-state">Unknown</span></button>
+          <button class="preset-slot" data-preset="P4" aria-pressed="false"><span class="slot-number">04</span><strong>P4</strong><span class="slot-state">Unknown</span></button>
+          <button class="preset-slot" data-preset="P5" aria-pressed="false"><span class="slot-number">05</span><strong>P5</strong><span class="slot-state">Unknown</span></button>
+          <button class="preset-slot" data-preset="P6" aria-pressed="false"><span class="slot-number">06</span><strong>P6</strong><span class="slot-state">Unknown</span></button>
+          <button class="preset-slot" data-preset="P7" aria-pressed="false"><span class="slot-number">07</span><strong>P7</strong><span class="slot-state">Unknown</span></button>
+          <button class="preset-slot" data-preset="P8" aria-pressed="false"><span class="slot-number">08</span><strong>P8</strong><span class="slot-state">Unknown</span></button>
+        </div>
+        <div class="preset-tools-grid">
+        <div class="panel preset-actions"><div><p class="eyebrow">SELECTED SLOT</p><h2 id="selected-preset">Preset P1</h2></div><div class="action-row"><button id="preset-load" disabled class="primary-button" data-device-action="preset.load">Load</button><button id="preset-save" disabled data-device-action="preset.save">Save</button><button id="preset-clear" disabled class="danger-button" data-device-action="preset.clear">Delete</button></div><div id="preset-confirmation" class="preset-confirmation" role="group" aria-labelledby="preset-confirm-text" hidden><p id="preset-confirm-text"></p><div class="action-row"><button id="preset-confirm" class="danger-button" type="button">Confirm</button><button id="preset-cancel" type="button">Cancel</button></div></div><form id="preset-rename-form" hidden><label for="preset-name">Slot name <span id="preset-name-count" class="muted">0/12</span></label><div class="action-row"><input id="preset-name" type="text" maxlength="12" aria-describedby="preset-name-count preset-rename-note" autocomplete="off" required><button id="preset-rename" type="submit">Rename</button></div><p id="preset-rename-note" role="status" hidden></p></form><p id="preset-feedback" class="muted" role="status" aria-live="polite">Waiting for Controller state.</p></div>
+        <div class="panel preset-transfer"><h2>Backup</h2><p class="muted">Export or restore all presets, including custom names.</p><div class="action-row"><button id="presets-export" type="button" disabled>Export</button><button id="presets-import" type="button" disabled>Import</button></div><p class="muted">Supports v1 and v2 backup files.</p><input id="presets-file" type="file" accept=".json,application/json" hidden><p id="presets-transfer-status" class="muted" role="status" aria-live="polite"></p></div>
+        </div>
+      </section>
+      <section class="view" id="view-settings" aria-labelledby="heading-settings" hidden>
+        <div class="view-heading"><div><p class="eyebrow">CONFIGURATION</p><h1 id="heading-settings" tabindex="-1">Settings</h1></div></div>
+        <div class="settings-device-grid">
+        <div class="panel settings-panel device-settings" data-core><h2 class="device-settings-heading">Device Settings</h2>
+          <div class="device-settings-controls">
+          <div class="device-setting"><label for="device-brightness">Display brightness <span id="device-brightness-current">Unavailable</span></label><input id="device-brightness" type="range" min="1" max="5" step="1" value="3" disabled><div class="setting-stops" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><div class="setting-endpoints" aria-hidden="true"><span>Dim</span><span>Bright</span></div></div>
+          <div class="device-setting"><label for="device-timeout">Screen timeout <span id="device-timeout-current">Unavailable</span></label><input id="device-timeout" type="range" min="1" max="5" step="1" value="3" disabled><div class="setting-stops" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>ON</span></div><div class="setting-endpoints" aria-hidden="true"><span>1 min</span><span>Always On</span></div></div>
+          <div class="device-setting"><label for="device-volume">UI volume <span id="device-volume-current">Unavailable</span></label><input id="device-volume" type="range" min="0" max="4" step="1" value="2" disabled><div class="setting-stops" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div><div class="setting-endpoints" aria-hidden="true"><span>Mute</span><span>Maximum</span></div></div>
+          </div>
+          <p id="device-settings-feedback" role="status" aria-live="polite" hidden></p>
+        </div>
+        <div class="panel settings-panel device-maintenance" data-core><h2>Device Maintenance</h2>
+          <p class="maintenance-intro">Wi-Fi and web control will disconnect.</p>
+          <div class="maintenance-button-area">
+            <div id="maintenance-actions" class="maintenance-actions"><button id="maintenance-restart" type="button" disabled>Restart</button><button id="maintenance-poweroff" type="button" class="danger-button" disabled>Power Off</button></div>
+            <div id="maintenance-confirm-actions" class="maintenance-actions" hidden><button id="maintenance-confirm" type="button">Confirm</button><button id="maintenance-cancel" type="button">Back</button></div>
+            <div id="maintenance-countdown-actions" class="maintenance-actions" hidden><button type="button" disabled>Countdown</button><button id="maintenance-decline" type="button" hidden>Cancel</button></div>
+          </div>
+          <p id="maintenance-confirm-text">Choose an action, then confirm.</p>
+          <p id="maintenance-feedback" role="status" aria-live="polite" hidden></p>
+        </div>
+        <div class="panel settings-panel device-settings status-panel" data-lite hidden><h2>Device Settings</h2>
+          <dl><div><dt>Board profile</dt><dd data-field="hardware.board" data-unit="text">Unavailable</dd></div>
+          <div><dt>Active TX / RX GPIOs</dt><dd data-field="hardware.active_tx" data-pair="hardware.active_rx" data-unit="pins">Unavailable</dd></div>
+          <div id="lite-pending-row" hidden><dt>Pending TX / RX GPIOs</dt><dd data-field="hardware.pending_tx" data-pair="hardware.pending_rx" data-unit="pins">Unavailable</dd></div>
+          </dl>
+          <p class="muted">Unit DMX U183 · Pins change on controlled restart.</p>
+          <form id="lite-pin-form" hidden><div class="action-row">
+            <label>TX GPIO <select id="lite-pin-tx" required disabled></select></label>
+            <label>RX GPIO <select id="lite-pin-rx" required disabled></select></label>
+            <button id="lite-pin-save" type="submit" disabled>Save pins</button>
+          </div></form>
+        </div>
+        <div class="panel settings-panel device-maintenance" data-lite id="lite-maintenance" hidden><h2>Device Maintenance</h2>
+          <div class="action-row"><button type="button" id="lite-restart" disabled>Restart</button>
+          <button type="button" id="lite-defaults" disabled>Reset GPIOs</button>
+          <button type="button" id="lite-cancel-pins" disabled>Cancel pending pins</button></div>
+          <p id="lite-operation-status" role="status" aria-live="polite"></p>
+        </div>
+        </div>
+        <div class="settings-local-grid">
+        <div class="panel settings-panel wifi-configuration" data-wifi aria-labelledby="wifi-heading">
+          <h2 id="wifi-heading">Wi-Fi Configuration</h2>
+          <p class="muted">Current SSID <strong id="wifi-current">Unavailable</strong></p>
+          <form id="wifi-form" autocomplete="off">
+            <label for="wifi-ssid">New SSID</label><input id="wifi-ssid" type="text" minlength="1" maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false" disabled required>
+            <label for="wifi-password">New password <span class="muted">Optional — blank keeps the existing password</span></label><div class="wifi-password-field"><input id="wifi-password" type="password" minlength="8" maxlength="63" autocomplete="new-password" autocapitalize="none" spellcheck="false" disabled><button id="wifi-visibility" type="button" aria-label="Show new password" aria-pressed="false" aria-controls="wifi-password" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-off" d="m3 3 18 18"/></svg></button></div>
+            <label for="wifi-password-confirm">Confirm new password</label><input id="wifi-password-confirm" type="password" maxlength="63" autocomplete="new-password" disabled>
+            <div class="wifi-actions"><button id="wifi-save" type="submit" disabled>Change Wi-Fi</button><button id="wifi-back" type="button" hidden>Back</button><button id="wifi-cancel" type="button" hidden>Cancel request</button></div>
+          </form>
+          <p id="wifi-progress" class="muted" role="status" hidden></p><p id="wifi-error" class="command-feedback" role="alert" hidden></p>
+        </div>
+        <div class="panel settings-panel browser-preferences"><h2>Browser Preferences</h2><label class="preference-row" for="show-percent"><span><strong>Secondary percentage</strong><span>Show a percentage beneath the DMX values.</span></span><input id="show-percent" type="checkbox"></label><p class="muted">Saved in this browser when local storage is available. This does not change the device.</p></div>
+        </div>
+      </section>
+      <section class="view" id="view-status" aria-labelledby="heading-status" hidden>
+        <div class="view-heading"><div><p class="eyebrow">CONNECTION &amp; DEVICE</p><h1 id="heading-status" tabindex="-1">Status</h1></div><span class="quiet-badge">Read-only</span></div>
+        <div class="panel status-panel"><h2>Device Information</h2>
+          <dl><div><dt>Product</dt><dd data-field="product" data-unit="text">ESP DMX Controller</dd></div>
+          <div><dt>Edition</dt><dd data-field="edition" data-unit="text">Unavailable</dd></div>
+          <div><dt>Firmware / Build</dt><dd data-field="version" data-pair="build_id" data-unit="pair">Unavailable</dd></div>
+          <div><dt>MCU</dt><dd data-field="mcu" data-unit="text">Unavailable</dd></div>
+          <div><dt>Board</dt><dd data-field="hardware.board" data-unit="text">Unavailable</dd></div>
+          <div data-lite hidden><dt>Active TX / RX GPIOs</dt><dd data-field="hardware.active_tx" data-pair="hardware.active_rx" data-unit="pins">Unavailable</dd></div>
+          <div data-lite hidden><dt>DMX interface</dt><dd data-field="hardware.direction" data-unit="text">Unavailable</dd></div>
+          <div><dt>Firmware profile</dt><dd data-field="profile" data-unit="text">Unavailable</dd></div>
+          <div><dt>Configured flash</dt><dd data-field="flash_configured" data-unit="memory">Unavailable</dd></div>
+          <div><dt>Detected flash</dt><dd data-field="flash_detected" data-unit="memory">Unavailable</dd></div>
+          <div><dt>Supported features</dt><dd id="edition-features">Unavailable</dd></div></dl>
+        </div>
+        <div class="panel status-panel"><h2>Connection &amp; Network</h2><p id="telemetry-0" class="muted">Awaiting device telemetry</p><dl><div><dt>WebSocket</dt><dd id="status-connection">Unavailable</dd></div><div><dt>Synchronization</dt><dd id="status-sync">Unavailable</dd></div><div><dt>Controller revision</dt><dd id="status-revision">Unavailable</dd></div><div><dt>State sequence</dt><dd id="status-sequence">Unavailable</dd></div><div><dt>Wi-Fi SSID</dt><dd data-field="ssid" data-unit="text">Unavailable</dd></div><div><dt>SoftAP IP</dt><dd data-field="ip" data-unit="text">Unavailable</dd></div><div><dt>Associated Wi-Fi stations</dt><dd data-field="stations">Unavailable</dd></div><div><dt>Configured station limit</dt><dd data-field="max_stations">Unavailable</dd></div><div><dt>Active WebSocket clients (HTTP sample)</dt><dd data-field="websocket.clients">Unavailable</dd></div><div data-lite hidden><dt>Active HTTP sessions (including current sample)</dt><dd data-field="http_sessions">Unavailable</dd></div><div><dt>DHCP default router advertised</dt><dd data-field="dhcp_router_option" data-unit="bool">Unavailable</dd></div></dl></div>
+<p id="connection-error" class="section-description" role="status"></p><button id="connection-retry" class="subtle-button">Retry connection</button>
+<div class="status-grid"><div class="panel status-panel"><h2>DMX Output</h2><dl><div><dt>Sender</dt><dd id="status-sender">Unavailable</dd></div><div><dt>Blackout</dt><dd id="status-blackout">Unavailable</dd></div><div data-lite hidden><dt>Driver-confirmed frames</dt><dd data-field="completed_frames" data-unit="text">Unavailable</dd></div><div><dt>TX errors since boot</dt><dd data-field="tx_errors">Unavailable</dd></div><div><dt>TX fail-stop latched</dt><dd data-field="tx_stopped" data-unit="bool">Unavailable</dd></div><div><dt>Maximum owner-loop gap (µs)</dt><dd data-field="max_owner_gap_us">Unavailable</dd></div></dl></div>
+<div class="panel status-panel"><h2>System &amp; Memory</h2><p class="muted">Memory uses the timestamped worker sample; free DMA is measured during this HTTP request.</p><div class="system-grid"><section><h3>System &amp; Firmware</h3><dl><div data-lite hidden><dt>Chip revision</dt><dd data-field="chip_revision">Unavailable</dd></div><div data-lite hidden><dt>NVS ready</dt><dd data-field="nvs_ready" data-unit="bool">Unavailable</dd></div><div data-lite hidden><dt>Hardware configuration detail</dt><dd data-field="hardware.detail" data-unit="text">Unavailable</dd></div><div data-lite hidden><dt>Restart status</dt><dd data-field="hardware.restart_phase" data-unit="restart">Unavailable</dd></div><div><dt>Network phase</dt><dd data-field="phase" data-unit="text">Unavailable</dd></div><div><dt>Network component stage</dt><dd data-field="stage">Unavailable</dd></div><div><dt>Source commit</dt><dd data-field="source_commit" data-unit="text">Unavailable</dd></div><div><dt>Modified source inputs</dt><dd data-field="source_modified" data-unit="bool">Unavailable</dd></div><div><dt>Firmware source ID</dt><dd data-field="build" data-unit="build">Unavailable</dd></div><div><dt>Flash layout</dt><dd data-field="layout" data-unit="text">Unavailable</dd></div><div><dt>Device uptime</dt><dd data-field="ms" data-unit="duration">Unavailable</dd></div></dl></section><section><h3>Memory &amp; Resources</h3><dl><div><dt>Memory sample uptime (ms)</dt><dd data-field="current.ms">Unavailable</dd></div><div><dt>Free internal 8-bit heap</dt><dd data-field="current.internal" data-unit="memory">Unavailable</dd></div><div><dt>Historical minimum internal heap</dt><dd data-field="current.minimum" data-unit="memory">Unavailable</dd></div><div><dt>Largest internal 8-bit block</dt><dd data-field="current.largest" data-unit="memory">Unavailable</dd></div><div><dt>Free DMA heap (HTTP sample)</dt><dd data-field="dma_free" data-unit="memory">Unavailable</dd></div><div><dt>Largest DMA block</dt><dd data-field="current.dma" data-unit="memory">Unavailable</dd></div><div data-core><dt>Free PSRAM</dt><dd data-field="current.psram" data-unit="memory">Unavailable</dd></div><div><dt>Worker stack minimum free</dt><dd data-field="worker_stack_hwm" data-unit="memory">Unavailable</dd></div><div><dt>HTTP stack minimum free</dt><dd data-field="http_stack_hwm" data-unit="memory">Unavailable</dd></div></dl></section></div></div>
+</div>
+<details class="panel status-panel"><summary>Advanced WebSocket Diagnostics</summary><p class="muted">Counters are cumulative since boot. Past failures do not describe current connection health.</p><p id="telemetry-1" class="muted">Awaiting server diagnostics</p><dl><div><dt>Transport socket open</dt><dd id="status-transport" data-field="transportOpen" data-source="2" data-unit="bool">Unavailable</dd></div><div><dt>Last close / clean</dt><dd id="status-close">Unavailable</dd></div><div><dt>Retry attempt / classification</dt><dd id="status-recovery">Unavailable</dd></div><div><dt>Last valid message age</dt><dd id="status-message-age">Unavailable</dd></div><div><dt>Received revision</dt><dd id="status-received" data-field="receivedRevision" data-source="2" data-unit="text">Unavailable</dd></div><div><dt>Rendered revision</dt><dd id="status-rendered" data-field="renderedRevision" data-source="2" data-unit="text">Unavailable</dd></div><div><dt>Page backgrounded</dt><dd id="status-background" data-field="background" data-source="2" data-unit="bool">Unavailable</dd></div><div><dt>Last retry wait (ms)</dt><dd data-field="retryWaitMs" data-source="2">Unavailable</dd></div><div><dt>Socket open / hello (ms since attempt)</dt><dd data-field="socketOpenMs" data-pair="helloMs" data-source="2" data-unit="pins">Unavailable</dd></div><div><dt>Initial synchronization (ms since attempt)</dt><dd data-field="syncMs" data-source="2">Unavailable</dd></div><div><dt>Routine health probe pending</dt><dd id="status-probe" data-field="probePending" data-source="2" data-unit="bool">Unavailable</dd></div><div><dt>WS sessions opened</dt><dd data-field="ws_opened" data-source="1">Unavailable</dd></div><div><dt>WS sessions closed</dt><dd data-field="ws_closed" data-source="1">Unavailable</dd></div><div><dt>Commands accepted</dt><dd data-field="websocket.accepted">Unavailable</dd></div><div><dt>Commands applied / no-change</dt><dd data-field="websocket.applied">Unavailable</dd></div><div><dt>Commands rejected</dt><dd data-field="websocket.rejected">Unavailable</dd></div><div><dt>Current outbound backlog</dt><dd data-field="outbox" data-source="1">Unavailable</dd></div><div><dt>Current inbound backlog</dt><dd data-field="websocket.inbox">Unavailable</dd></div><div><dt>Outbound high-water mark</dt><dd data-field="outbox_high" data-source="1">Unavailable</dd></div><div><dt>Queue-full events</dt><dd data-field="queue_full" data-source="1">Unavailable</dd></div><div><dt>Send failures</dt><dd data-field="send_failures" data-source="1">Unavailable</dd></div><div><dt>Slow-client closes</dt><dd data-field="websocket.slow_closes">Unavailable</dd></div><div><dt>Wi-Fi disconnect events</dt><dd data-field="wifi_disconnects" data-source="1">Unavailable</dd></div><div><dt>HTTP requests rejected</dt><dd data-field="rejected">Unavailable</dd></div><div><dt>Updates sent</dt><dd data-field="updates_sent" data-source="1">Unavailable</dd></div><div><dt>First transport failure</dt><dd data-field="failure" data-source="1" data-unit="text">Unavailable</dd></div><div><dt>Last session closure</dt><dd data-field="last_close.reason" data-source="1" data-unit="text">Unavailable</dd></div><div><dt>Last closure uptime (ms)</dt><dd data-field="last_close.ms" data-source="1">Unavailable</dd></div><div><dt>Last closure return code</dt><dd data-field="last_close.rc" data-source="1" data-unit="signed">Unavailable</dd></div><div><dt>Last closure errno</dt><dd data-field="last_close.errno" data-source="1" data-unit="signed">Unavailable</dd></div></dl></details>
+<p class="section-description">Channel, preset and blackout control use authoritative WebSocket state. HTTP telemetry is observational; zero software TX errors do not establish electrical DMX integrity.</p>
+      </section>
+    </main>
+    <footer class="app-footer"><span>ESP DMX Controller · </span><span>Web control</span></footer>
+  </div>
+<dialog id="preset-import-confirmation" class="preset-progress" aria-labelledby="preset-import-title" aria-describedby="preset-import-confirm-text preset-import-warning"><h2 id="preset-import-title">Import presets?</h2><p id="preset-import-confirm-text">This will replace the entire saved P1–P8 preset collection, including empty slots. Live output will remain unchanged.</p><p id="preset-import-warning" class="preset-transfer-warning">Keep this browser tab open and active until the operation completes.</p><div class="action-row"><button id="preset-import-confirm" class="danger-button" type="button">Import</button><button id="preset-import-cancel" type="button" autofocus>Cancel</button></div></dialog>
+<dialog id="lite-confirmation" class="preset-progress" aria-labelledby="lite-confirm-title"><h2 id="lite-confirm-title">Confirm device change</h2><p id="lite-confirm-text"></p><div class="action-row"><button id="lite-confirm" type="button">Confirm</button><button id="lite-back" type="button">Cancel</button></div></dialog>
+<dialog id="preset-export-progress" class="preset-progress" aria-labelledby="preset-export-title" aria-describedby="preset-export-message preset-progress-warning"><span id="preset-transfer-spinner" class="preset-spinner" aria-hidden="true" hidden></span><h2 id="preset-export-title">Export in progress</h2><p id="preset-export-message">Preparing preset backup. Please wait...</p><p id="preset-progress-warning" class="preset-transfer-warning">Keep this browser tab open and active until the operation completes.</p><button id="preset-transfer-cancel" type="button" hidden>Cancel Restore</button></dialog>
+</body>
+</html>

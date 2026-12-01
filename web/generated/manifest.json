@@ -1,0 +1,76 @@
+{
+  "assets": [
+    {
+      "content_encoding": "gzip",
+      "content_type": "text/html; charset=utf-8",
+      "file": "index.html.gz",
+      "gzip_size": 6378,
+      "original_size": 26894,
+      "path": "/",
+      "sha256": "c87e5d4325e568e5b24206dbf13da49dd1637f2d28271c097204bf5a60bd2202",
+      "source": "index.html",
+      "source_sha256": "4ba1a623652c0fb9f636d1b4c04ab152cecb8397d44db7632fbdf3343f033e1f"
+    },
+    {
+      "content_encoding": "gzip",
+      "content_type": "text/css; charset=utf-8",
+      "file": "style.css.gz",
+      "gzip_size": 5606,
+      "original_size": 22788,
+      "path": "/style.1062b15890a4ec83.css",
+      "sha256": "0952c3b3837359dec244c1483592d206c4ef9460dd57794a1e9b92df06827b6a",
+      "source": "style.css",
+      "source_sha256": "1062b15890a4ec8382990af27da3ef73a523d7da2ed30ea1ec37199379b515b4"
+    },
+    {
+      "content_encoding": "gzip",
+      "content_type": "text/javascript; charset=utf-8",
+      "file": "core.js.gz",
+      "gzip_size": 16365,
+      "original_size": 69689,
+      "path": "/core.3cd3c0f673237e6d.js",
+      "sha256": "5d9ae79e493eb5c27250c235fbaaa3c52fb7cd9192ec400e9dd2c3f219213013",
+      "source": "core.js",
+      "source_sha256": "3cd3c0f673237e6de5e1da0b73fe4e3acd1233d10224a3bcf7509f51363bae27"
+    },
+    {
+      "content_encoding": "gzip",
+      "content_type": "text/javascript; charset=utf-8",
+      "file": "ui.js.gz",
+      "gzip_size": 16369,
+      "original_size": 63867,
+      "path": "/ui.57b86d897e8a36ff.js",
+      "sha256": "5338241871269ed01ecaa0f13cd386d211472efeb16c48e0357a71a7d9fa9aea",
+      "source": "ui.js",
+      "source_sha256": "57b86d897e8a36ff7502409e08a03a352484e23de060f3df81e8bf77c073a39b"
+    },
+    {
+      "content_encoding": "identity",
+      "content_type": "image/png",
+      "file": "apple-touch-icon.png",
+      "original_size": 22397,
+      "path": "/apple-touch-icon.png",
+      "sha256": "e98b3bce86a57ffafe48bc7addd2ad7fc32dc50cc63020b7ce79ceb5dba183ac",
+      "size": 22397,
+      "source": "apple-touch-icon.png",
+      "source_sha256": "e98b3bce86a57ffafe48bc7addd2ad7fc32dc50cc63020b7ce79ceb5dba183ac"
+    },
+    {
+      "content_encoding": "identity",
+      "content_type": "image/png",
+      "file": "favicon-32x32.png",
+      "original_size": 1750,
+      "path": "/favicon-32x32.png",
+      "sha256": "4fa27fa8b195b75475cf9e63fb44daee077e4e558af8b7488b951a30007266f3",
+      "size": 1750,
+      "source": "favicon-32x32.png",
+      "source_sha256": "4fa27fa8b195b75475cf9e63fb44daee077e4e558af8b7488b951a30007266f3"
+    }
+  ],
+  "bundle_sha256": "07136d822236f186471641389a588dc6f1d9b05eb2112c459cebc35795ff3657",
+  "generator": {
+    "python": "3.11.7",
+    "zlib": "1.2.13"
+  },
+  "schema": 1
+}

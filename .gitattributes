@@ -1,0 +1,10 @@
+# Keep hashed embedded Web UI text identical across Git checkouts.
+web/src/**/*.js text eol=lf
+web/src/*.html text eol=lf
+web/src/*.css text eol=lf
+web/generated/*.gz binary
+web/generated/manifest.json text eol=lf
+# Preserve upstream legal whitespace verbatim; integrity is checked by hashes.
+licenses/THIRD_PARTY_LICENSES.txt -whitespace
+licenses/source_materials/** -whitespace
+licenses/lite-sdk/** -whitespace
