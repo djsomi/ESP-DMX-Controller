@@ -2,7 +2,7 @@
 
 An **open-source ESP32 DMX512 lighting controller** with Wi-Fi web interface. Control all 512 DMX channels from a desktop or mobile browser, or directly from the M5Stack CoreS3SE touchscreen.
 
-[Official Website](https://www.espdmx.com/) · [Latest Release](https://github.com/djsomi/ESP-DMX-Controller/releases/latest) · [User Manual (PDF)](docs/documentation.pdf)
+[Official Website](https://www.espdmx.com/) · [Latest Release](https://github.com/djsomi/ESP-DMX-Controller/releases/latest) · [Documentation](https://espdmx.com/documentation.html)
 
 ![ESP DMX Controller](docs/images/hero.jpg)
 
@@ -72,14 +72,18 @@ Download the factory firmware for your hardware from the [Latest Release](https:
 4. Optionally, add the web app to your mobile home screen.
 5. Or use CoreS3 SE Physical interface.
 
-**Important:** Factory installation erases saved presets, Wi-Fi credentials and device settings. Export your presets before updating or see the user manual how to do application-only update!
+**Important:** Factory installation erases saved presets, Wi-Fi credentials and device settings. Export your presets before updating, or see the [application-only update guide](https://espdmx.com/documentation.html#advanced-application-only-update).
 
 Change the default Wi-Fi password before using the controller in an untrusted environment.
 
 
 ## Documentation
 
-[**Download the User Manual (PDF)**](docs/documentation.pdf) — hardware, wiring, installation, touchscreen controls, Web UI and troubleshooting.
+The complete user manual is available on the official website.
+
+**[Read the Online Documentation →](https://espdmx.com/documentation.html)**
+
+Includes hardware requirements, wiring, firmware installation, touchscreen and Web UI operation, preset management, configuration, and troubleshooting.
 
 ## Build from Source
 
