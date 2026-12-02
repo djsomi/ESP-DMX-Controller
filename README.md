@@ -8,6 +8,8 @@ Get started in minutes using the browser-based firmware installer — no program
 
 [Official Website](https://espdmx.com/) · [Web Installer](https://espdmx.com/#install) · [Latest Release](https://github.com/djsomi/ESP-DMX-Controller/releases/latest) · [Documentation](https://espdmx.com/documentation.html)
 
+![ESP DMX Controller](docs/images/hero.jpg)
+
 ## Supported Hardware
 
 <table>
