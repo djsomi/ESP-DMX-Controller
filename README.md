@@ -1,10 +1,12 @@
-# ESP DMX Controller
+# ESP DMX Controller – ESP32 DMX512 Lighting Controller
 
-An **open-source ESP32 DMX512 lighting controller** with Wi-Fi web interface. Control all 512 DMX channels from a desktop or mobile browser, or directly from the M5Stack CoreS3SE touchscreen.
+ESP DMX Controller is an **open-source, standalone DMX512 lighting controller for ESP32 and ESP32-S3** with a responsive Wi-Fi Web UI and M5Stack CoreS3SE touchscreen support.
 
-[Official Website](https://www.espdmx.com/) · [Latest Release](https://github.com/djsomi/ESP-DMX-Controller/releases/latest) · [Documentation](https://espdmx.com/documentation.html)
+Designed for DIY lighting projects, stage lighting, fixture testing and portable DMX control for simple tasks. Control all 512 DMX channels, manage lighting presets and operate directly from your desktop, tablet or smartphone without an internet connection.
 
-![ESP DMX Controller](docs/images/hero.jpg)
+Get started in minutes using the browser-based firmware installer — no programming or compilation required.
+
+[Official Website](https://espdmx.com/) · [Web Installer](https://espdmx.com/#install) · [Latest Release](https://github.com/djsomi/ESP-DMX-Controller/releases/latest) · [Documentation](https://espdmx.com/documentation.html)
 
 ## Supported Hardware
 
